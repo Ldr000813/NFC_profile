@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>李徳潤 Li Derun ｜ 学生の声リサーチ</title>
+<meta name="description" content="学生の声リサーチ代表／Webエンジニア。言葉や文化の壁を越えて、現場の生の声を聞く。">
+<meta name="theme-color" content="#0F2744">
+<style>
+:root{
+  --navy:#0F2744; --navy2:#17355C; --ink:#1E2A3A; --slate:#51607A; --mute:#8893A7;
+  --line:#E6EAF1; --bg:#F7F9FC; --accent:#2563EB; --accent2:#1D4ED8; --emerald:#0FB07A; --amber:#E8A23A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+
+/* language switch */
+.lang{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:20;display:flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lang button{border:none;background:none;color:#fff;font-weight:800;font-size:12.5px;padding:9px 14px;border-radius:999px;cursor:pointer;letter-spacing:.04em}
+.lang button.on{background:#fff;color:var(--navy)}
+body.scrolled .lang{background:rgba(255,255,255,.92);border-color:var(--line)}
+body.scrolled .lang button{color:var(--slate)}
+body.scrolled .lang button.on{background:var(--navy);color:#fff}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;position:relative;overflow:hidden;padding:72px 0 92px}
+.hero:before{content:"";position:absolute;right:-110px;top:-110px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.45),transparent 70%)}
+.hero:after{content:"";position:absolute;left:-80px;bottom:-140px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(15,176,122,.25),transparent 70%)}
+.hero .wrap{position:relative;z-index:1}
+.avatar{width:92px;height:92px;border-radius:50%;background:linear-gradient(140deg,#2563EB,#0FB07A);display:grid;place-items:center;font-size:38px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.25);border:3px solid rgba(255,255,255,.18)}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.name{font-size:32px;font-weight:800;letter-spacing:.01em;margin-top:18px;line-height:1.25}
+.name small{display:block;font-size:14px;font-weight:700;color:#9DC0FF;letter-spacing:.12em;margin-top:4px}
+.role{margin-top:14px;display:flex;flex-direction:column;gap:4px}
+.role span{font-size:14.5px;color:#D5DEEE;font-weight:600}
+.role span b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:12px;font-weight:700;color:#C6D2E6;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:999px;padding:4px 11px}
+
+/* action bar */
+.actions{margin-top:-58px;position:relative;z-index:2}
+.actbox{background:#fff;border-radius:20px;box-shadow:0 16px 40px rgba(15,39,68,.12);padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.act{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;min-width:0;border-radius:14px;font-size:11.5px;font-weight:700;color:var(--slate);text-align:center;line-height:1.3;cursor:pointer;border:none;background:none;font-family:inherit}
+.act:active{background:var(--bg)}
+.act .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.act .ic svg{width:22px;height:22px}
+.save{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+.save:active{background:var(--accent2)}
+.save svg{width:20px;height:20px}
+
+.cando{background:#fff;border-radius:20px;box-shadow:0 16px 40px rgba(15,39,68,.12);padding:18px 16px 16px;margin-bottom:14px}
+.cd-h{font-size:15px;font-weight:800;margin:0 4px 12px}
+.cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cd-t{display:flex;flex-direction:column;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 12px;position:relative}
+.cd-t:active{background:#EEF3FF}
+.cd-t:after{content:"↗";position:absolute;top:12px;right:12px;font-size:12px;font-weight:800;color:var(--accent)}
+.cd-t .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;margin-bottom:6px}
+.cd-t .ic svg{width:20px;height:20px}
+.cd-t b{font-size:14.5px;font-weight:800;line-height:1.35}
+.cd-t small{font-size:11.5px;color:var(--slate);line-height:1.45}
+.actbox{box-shadow:0 8px 24px rgba(15,39,68,.08)!important}
+/* sections */
+section{padding:44px 0 8px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+h2{font-size:22px;font-weight:800;margin-top:6px;line-height:1.4}
+.lead{color:var(--slate);font-size:14.5px;margin-top:10px}
+
+/* now: featured business */
+.now{margin-top:18px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(15,39,68,.06)}
+.now-top{background:linear-gradient(140deg,#1D4ED8,#0F2744);color:#fff;padding:22px 22px 20px;position:relative;overflow:hidden}
+.now-top:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:16px 16px}
+.now-top>*{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 10px}
+.badge i{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.now-top h3{font-size:21px;font-weight:800;margin-top:12px;line-height:1.4}
+.now-top p{font-size:13.5px;color:#C6D2E6;margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 18px 4px}
+.flow div{background:var(--bg);border-radius:12px;padding:12px 8px;text-align:center}
+.flow b{display:block;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;line-height:26px}
+.flow span{font-size:12px;font-weight:700;line-height:1.4;display:block}
+.now-foot{padding:14px 18px 18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14.5px;border-radius:12px;padding:13px 16px;background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+
+/* story */
+.story{margin-top:16px;background:#fff;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:16px 18px;font-size:14.5px;color:var(--ink)}
+.cards{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:14px}
+.card .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff}
+.card .ic svg{width:22px;height:22px}
+.card h3{font-size:16px;font-weight:800;line-height:1.45}
+.card .where{font-size:11.5px;font-weight:700;color:var(--mute);margin-top:2px}
+.card p{font-size:13.5px;color:var(--slate);margin-top:6px}
+.card .link{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:8px 0;font-size:13px;font-weight:800;color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:11px;font-weight:700;color:var(--slate);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:2px 8px}
+
+/* who */
+.who{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.who div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;font-weight:600}
+.who div em{font-style:normal;flex:none;width:28px;height:28px;border-radius:9px;background:#EEF3FF;color:var(--accent);display:grid;place-items:center;font-size:14px}
+
+/* cta */
+.cta{margin:40px 0 0;background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:40px 0 calc(40px + env(safe-area-inset-bottom))}
+.cta h2{color:#fff}
+.cta p{color:#C6D2E6;font-size:14.5px;margin-top:10px}
+.cta .btns{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.cta .btn{background:#fff;color:var(--navy)}
+.cta .btn.alt{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.foot{text-align:center;color:#8FA2C2;font-size:12px;margin-top:28px}
+
+html:not([lang=ja]) [data-l=ja], html:not([lang=en]) [data-l=en]{display:none!important}
+.hidden{display:none!important}
+
+.act span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;gap:10px;transform:translateY(110%);transition:transform .3s ease}
+.stick.show{transform:none}
+.stick .save{flex:1;grid-column:auto;padding:13px;font-size:14.5px;box-shadow:none}
+.stick a{flex:none;width:50px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.stick a svg{width:22px;height:22px}
+body{padding-bottom:0}
+@media (max-width:380px){
+  .wrap{padding:0 14px}
+  .hero{padding:60px 0 84px}
+  .name{font-size:28px}
+  .actbox{padding:12px 8px;gap:2px}
+  .act{font-size:10.5px}
+  .act .ic{width:42px;height:42px;border-radius:13px}
+  .cando{padding:16px 12px 12px}
+  .cd-grid{gap:8px}
+  .cd-t{padding:12px 10px}
+  .cd-t b{font-size:13.5px}
+  h2{font-size:20px}
+}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (min-width:600px){.name{font-size:36px}.hero{padding-top:88px}}
+</style>
+</head>
+<body>
+
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-set="ja">日本語</button>
+  <button type="button" data-set="en">EN</button>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero"><div class="wrap">
+  <div class="avatar" id="avatar">李</div>
+  <h1 class="name">李 徳潤<small>LI DERUN</small></h1>
+  <div class="role">
+    <span data-l="ja">同志社大学 理工学部 4回生</span>
+    <span data-l="en">Senior, Faculty of Science and Engineering, Doshisha University</span>
+  </div>
+  <div class="chips">
+    <span class="chip" data-l="ja">Webエンジニア</span><span class="chip" data-l="en">Web engineer</span>
+    <span class="chip" data-l="ja">学生向けサービスの需要検証リサーチ</span><span class="chip" data-l="en">Demand research for student-facing products</span>
+  </div>
+</div></header>
+
+<!-- ===== ACTIONS ===== -->
+<div class="wrap actions">
+  <div class="cando">
+    <div class="cd-h"><span data-l="ja">私にできること</span><span data-l="en">What I can do for you</span></div>
+    <div class="cd-grid">
+      <a class="cd-t" data-link="research" target="_blank" rel="noopener">
+        <span class="ic" style="background:#2563EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span>
+        <b data-l="ja">学生リサーチ代行</b><b data-l="en">Student research</b>
+        <small data-l="ja">大学生に直接聞いて需要を検証</small><small data-l="en">Validate demand by asking students directly</small>
+      </a>
+      <a class="cd-t" data-link="portfolio" target="_blank" rel="noopener">
+        <span class="ic" style="background:#0F2744"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
+        <b data-l="ja">Web制作</b><b data-l="en">Web development</b>
+        <small data-l="ja">サイト・予約フォーム・管理画面</small><small data-l="en">Sites, booking forms, admin tools</small>
+      </a>
+      <a class="cd-t" data-link="portfolio" target="_blank" rel="noopener">
+        <span class="ic" style="background:#7C3AED"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.9L12 3Z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg></span>
+        <b data-l="ja">AI導入</b><b data-l="en">AI adoption</b>
+        <small data-l="ja">生成AIを日々の仕事に組み込む</small><small data-l="en">Put generative AI to work in your day-to-day</small>
+      </a>
+      <a class="cd-t" data-link="portfolio" target="_blank" rel="noopener">
+        <span class="ic" style="background:#0FB07A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8.5-10.5H12L13 3Z"/></svg></span>
+        <b data-l="ja">業務効率化</b><b data-l="en">Workflow automation</b>
+        <small data-l="ja">手作業・集計の繰り返しをなくす</small><small data-l="en">Cut repetitive manual work</small>
+      </a>
+    </div>
+  </div>
+  <div class="actbox" id="actbox">
+    <button class="save" type="button" id="saveContact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M19 8v6M16 11h6"/></svg>
+      <span data-l="ja">連絡先を保存する</span><span data-l="en">Save contact</span>
+    </button>
+    <!-- links are filled from CONFIG below -->
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== NOW ===== -->
+  <section class="rv">
+    <div class="eyebrow">Now</div>
+    <h2 data-l="ja">いま取り組んでいること</h2>
+    <h2 data-l="en">What I'm building now</h2>
+    <div class="now">
+      <div class="now-top">
+        <span class="badge"><i></i><span data-l="ja">立ち上げ中</span><span data-l="en">Launching</span></span>
+        <h3 data-l="ja">学生の声リサーチ<br>大学生インタビュー代行</h3>
+        <h3 data-l="en">Student Voice Research<br>University-student interviews, done for you</h3>
+        <p data-l="ja">学生向けのサービスや採用施策を「作る前に」。企業に代わって大学生に1対1で話を聞き、本音と数字を届けます。</p>
+        <p data-l="en">Before you build for students, ask them. I interview university students one-on-one on your behalf and bring back their real reasons, with the numbers.</p>
+      </div>
+      <div class="flow">
+        <div><b>1</b><span data-l="ja">アンケート<br>作成</span><span data-l="en">Design the<br>survey</span></div>
+        <div><b>2</b><span data-l="ja">15分<br>インタビュー</span><span data-l="en">15-min<br>interview</span></div>
+        <div><b>3</b><span data-l="ja">声＋集計＋<br>次の一手</span><span data-l="en">Voices, data &amp;<br>next steps</span></div>
+      </div>
+      <div class="now-foot">
+        <a class="btn" id="researchLink" target="_blank" rel="noopener">
+          <span data-l="ja">サービスを見る</span><span data-l="en">See the service</span> ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STORY ===== -->
+  <section class="rv">
+    <div class="eyebrow">Story</div>
+    <h2 data-l="ja">なぜ一次情報と対話にこだわるのか</h2>
+    <h2 data-l="en">Why I always go and ask people first</h2>
+    <p class="story" data-l="ja">中学校から日本で暮らすなかで、「言葉や立場・文化の壁さえ越えられれば、もっと面白い出会いや本質的な理解が生まれる」と感じてきました。だから常に現場に足を運び、「人の生の声」を聞くことを軸に動いています。</p>
+    <p class="story" data-l="en">Having lived in Japan since middle school, I've seen that once you get past barriers of language, position and culture, far more interesting encounters and real understanding follow. So I always go to where people are and start by listening to them directly.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="ic" style="background:#0FB07A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 6.1"/><path d="M18 14.3c2 .7 3.4 2.3 3.4 4.7"/></svg></div>
+        <div>
+          <h3 data-l="ja">異文化交流コミュニティの創業・運営</h3>
+          <h3 data-l="en">Founded &amp; run a cross-cultural community</h3>
+          <div class="where" data-l="ja">京都</div><div class="where" data-l="en">Kyoto</div>
+          <p data-l="ja">社会人と学生、日本人と留学生が出会える交流の場を企画・運営。学生のリアルな悩みや価値観に触れるネットワークを築いています。</p>
+          <p data-l="en">I plan and host meetups where working adults and students, Japanese and international, actually meet. It has given me a network that keeps me close to what students really worry about and value.</p>
+          <a class="link hidden" id="communityLink" target="_blank" rel="noopener"><span data-l="ja">公式サイト</span><span data-l="en">Website</span> ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ic" style="background:#E8A23A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6.2v14L9 18l6 2 6-2.2V3.8L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></div>
+        <div>
+          <h3 data-l="ja">ito（訪日旅行者向けアプリ）の開発</h3>
+          <h3 data-l="en">Building ito, an app for travelers to Japan</h3>
+          <div class="where" data-l="ja">開発中</div><div class="where" data-l="en">In development</div>
+          <p data-l="ja">旅行者が日本での旅を「一本の糸」として地図に残し、地元の人とつながれるアプリ。京都の観光地で旅行者に直接インタビューを重ねながらプロダクトを磨いています。</p>
+          <p data-l="en">ito lets travelers keep their trip in Japan as a single thread on a map and connect with locals. I shape it by interviewing travelers face to face at sightseeing spots in Kyoto.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ic" style="background:#2563EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+        <div>
+          <h3 data-l="ja">エンジニア／AI導入・業務効率化支援</h3>
+          <h3 data-l="en">Engineer: AI adoption &amp; workflow automation</h3>
+          <div class="where" data-l="ja">受託開発</div><div class="where" data-l="en">Client work</div>
+          <p data-l="ja">Web制作・システム開発の経験を活かし、受託開発や中小企業のAI導入・業務効率化、オンライン語学レッスンのマッチングプラットフォーム開発などを手がけてきました。</p>
+          <p data-l="en">I build websites and systems for clients, help small businesses adopt AI and cut repetitive work, and have developed an online language-lesson matching platform.</p>
+          <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Python</span><span>Supabase</span><span>Gemini API</span></div>
+          <a class="link hidden" id="workLink" target="_blank" rel="noopener"><span data-l="ja">制作実績を見る</span><span data-l="en">See my work</span> ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHO ===== -->
+  <section class="rv">
+    <div class="eyebrow">Let's connect</div>
+    <h2 data-l="ja">こんな方と繋がりたいです</h2>
+    <h2 data-l="en">I'd love to connect with</h2>
+    <div class="who">
+      <div><em>1</em><span data-l="ja">新卒採用・採用広報・インターン採用に携わる人事・経営者の方</span><span data-l="en">HR leads and executives working on new-graduate hiring, employer branding or internships</span></div>
+      <div><em>2</em><span data-l="ja">大学生・Z世代向けの事業や新規サービスを展開されている起業家・担当者の方</span><span data-l="en">Founders and teams building products or services for university students and Gen Z</span></div>
+      <div><em>3</em><span data-l="ja">観光・インバウンド・国際交流に関わる方、同世代の学生起業家・エンジニアの方</span><span data-l="en">People in tourism, inbound travel and international exchange, plus fellow student founders and engineers</span></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== CTA ===== -->
+<footer class="cta rv"><div class="wrap">
+  <h2 data-l="ja">率直なフィードバック、お待ちしています</h2>
+  <h2 data-l="en">Honest feedback is very welcome</h2>
+  <p data-l="ja">調査代行事業の立ち上げにあたり、現場視点での率直なご意見をいただける方を探しています。情報交換やカジュアルな壁打ちなど、お気軽にご連絡ください！</p>
+  <p data-l="en">I'm launching a research service and looking for people who'll give me candid, on-the-ground feedback. Happy to swap ideas or just bounce things around, so feel free to reach out!</p>
+  <div class="btns" id="ctaBtns"></div>
+  <div class="foot">© <span id="yr"></span> Li Derun · Kyoto</div>
+</div></footer>
+
+<div class="stick" id="stick" aria-hidden="true">
+  <button class="save" type="button" data-save>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M19 8v6M16 11h6"/></svg>
+    <span data-l="ja">連絡先を保存</span><span data-l="en">Save contact</span>
+  </button>
+  <a id="stickIn" target="_blank" rel="noopener" style="background:#0A66C2" aria-label="LinkedIn"></a>
+  <a id="stickLine" target="_blank" rel="noopener" style="background:#06C755" aria-label="LINE"></a>
+</div>
+
+<script>
+/* ========= ここだけ編集すれば OK / Edit only this block ========= */
+const CONFIG = {
+  name_ja: "李 徳潤",
+  name_en: "Li Derun",
+  email: "liderun26@gmail.com",
+  phone: "080-4029-9678",
+  linkedin: "https://www.linkedin.com/in/%E3%81%A8%E3%81%8F%E3%81%98%E3%82%85%E3%82%93-%E3%82%8A-30331744a/",
+  line: "https://line.me/ti/p/~ldr987654321",   // LINE ID: ldr987654321
+  facebook: "https://www.facebook.com/share/1dvwmUHoGU/?mibextid=wwXIfr",
+  instagram: "",
+  research: "https://query-dun-kappa.vercel.app",   // 学生の声リサーチ
+  community: "https://tonarikyoto.vercel.app",      // 交流コミュニティ
+  portfolio: "https://portfolio-kappa-pied-53.vercel.app/",   // Web制作・受注開発
+  photo: "data:image/jpeg;base64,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"   // 顔写真（URLか埋め込み画像。空欄なら「李」の文字）
+};
+/* ================================================================ */
+
+const I = {
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  in:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg>',
+  line:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>',
+  fb:'<svg viewBox="0 0 24 24" fill="#0866FF"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>',
+  code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',
+  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.8 2.8 15.2 0 18M12 3c-2.8 2.8-2.8 15.2 0 18"/></svg>'
+};
+const T = (ja,en)=>`<span data-l="ja">${ja}</span><span data-l="en">${en}</span>`;
+
+// quick actions
+const acts = [];
+if (CONFIG.linkedin) acts.push({href:CONFIG.linkedin, ic:I.in, bg:"#0A66C2", label:"LinkedIn"});
+if (CONFIG.line) acts.push({href:CONFIG.line, ic:I.line, bg:"#06C755", label:"LINE"});
+if (CONFIG.facebook) acts.push({href:CONFIG.facebook, ic:I.fb, bg:"#fff;border:1px solid #E6EAF1", label:"Facebook"});
+if (CONFIG.instagram) acts.push({href:CONFIG.instagram, ic:I.ig, bg:"#D62976", label:"Instagram"});
+if (CONFIG.email) acts.push({href:"mailto:"+CONFIG.email, ic:I.mail, bg:"#EA4335", label:T("メール","Email")});
+if (CONFIG.phone) acts.push({href:"tel:"+CONFIG.phone.replace(/[^\d+]/g,""), ic:I.phone, bg:"#0FB07A", label:T("電話","Call")});
+const box = document.getElementById("actbox");
+const shown = acts;
+box.style.gridTemplateColumns = `repeat(${Math.min(Math.max(shown.length,1),5)},1fr)`;
+shown.forEach(a=>{
+  const el = document.createElement("a");
+  el.className="act"; el.href=a.href;
+  if(!a.href.startsWith("mailto:") && !a.href.startsWith("tel:")){el.target="_blank";el.rel="noopener";}
+  el.innerHTML=`<span class="ic" style="background:${a.bg}">${a.ic}</span><span>${a.label}</span>`;
+  box.appendChild(el);
+});
+
+// CTA buttons
+const cta = document.getElementById("ctaBtns");
+if (CONFIG.linkedin) cta.insertAdjacentHTML("beforeend",`<a class="btn" href="${CONFIG.linkedin}" target="_blank" rel="noopener">${T("LinkedInでつながる","Connect on LinkedIn")} ↗</a>`);
+if (CONFIG.email) cta.insertAdjacentHTML("beforeend",`<a class="btn ${CONFIG.linkedin?'alt':''}" href="mailto:${CONFIG.email}">${T("メールで連絡する","Send an email")}</a>`);
+
+// links
+const setLink=(id,url)=>{const el=document.getElementById(id); if(url){el.href=url;el.classList.remove("hidden");} else el.classList.add("hidden");};
+document.getElementById("researchLink").href = CONFIG.research || "#";
+if(!CONFIG.research) document.getElementById("researchLink").classList.add("hidden");
+setLink("communityLink",CONFIG.community);
+setLink("workLink",CONFIG.portfolio);
+if (CONFIG.photo) document.getElementById("avatar").innerHTML=`<img src="${CONFIG.photo}" alt="">`;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+document.querySelectorAll("[data-link]").forEach(el=>{const u=CONFIG[el.dataset.link]; if(u) el.href=u; else {el.removeAttribute("target"); el.classList.add("nolink");}});
+// vCard
+function saveContact(){
+  const lines=["BEGIN:VCARD","VERSION:3.0",
+    `N:Li;Derun;;;`,`FN:${CONFIG.name_en} (${CONFIG.name_ja})`,
+    "ORG:Student Voice Research / 学生の声リサーチ","TITLE:Founder / 代表"];
+  if(CONFIG.email) lines.push(`EMAIL;TYPE=INTERNET:${CONFIG.email}`);
+  if(CONFIG.phone) lines.push(`TEL;TYPE=CELL:${CONFIG.phone.replace(/^0/,"+81-")}`);
+  const url = location.href.split("#")[0];
+  if(url.startsWith("http")) lines.push(`URL:${url}`);
+  if(CONFIG.linkedin) lines.push(`URL;TYPE=LinkedIn:${CONFIG.linkedin}`);
+  if(CONFIG.portfolio) lines.push(`URL;TYPE=Web:${CONFIG.portfolio}`);
+  if(CONFIG.line) lines.push(`X-SOCIALPROFILE;TYPE=line:${CONFIG.line}`);
+  if(CONFIG.facebook) lines.push(`X-SOCIALPROFILE;TYPE=facebook:${CONFIG.facebook}`);
+  lines.push("NOTE:Met via NFC card. Doshisha University / Kyoto","END:VCARD");
+  const blob=new Blob([lines.join("\r\n")],{type:"text/vcard;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="Li_Derun.vcf";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+document.getElementById("saveContact").addEventListener("click",saveContact);
+document.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",saveContact));
+// sticky bar: shows after the contact box scrolls away
+const si=document.getElementById("stickIn"), sl=document.getElementById("stickLine");
+if(CONFIG.linkedin){si.href=CONFIG.linkedin;si.innerHTML=I.in;} else si.remove();
+if(CONFIG.line){sl.href=CONFIG.line;sl.innerHTML=I.line;} else sl.remove();
+const stick=document.getElementById("stick");
+new IntersectionObserver(([e])=>{const past=!e.isIntersecting&&e.boundingClientRect.top<0;stick.classList.toggle("show",past);stick.setAttribute("aria-hidden",String(!past));document.body.style.paddingBottom=past?"80px":"0";}).observe(document.getElementById("actbox"));
+
+// language
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.set===l));
+  try{localStorage.setItem("card_lang",l);}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.set)));
+let saved=null; try{saved=localStorage.getItem("card_lang");}catch(e){}
+const q=new URLSearchParams(location.search).get("lang");
+setLang(q==="en"||q==="ja"?q:(saved||((navigator.language||"ja").toLowerCase().startsWith("ja")?"ja":"en")));
+
+// header switch style + reveal
+addEventListener("scroll",()=>document.body.classList.toggle("scrolled",scrollY>260),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
